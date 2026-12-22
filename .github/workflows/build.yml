@@ -9,7 +9,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyinstaller
+      - run: pip install pyinstaller pillow
+      - run: python -c "import glob; from PIL import Image; f=[x for x in glob.glob('*') if x.lower().endswith(('.png','.jpg','.jpeg','.webp'))][0]; Image.open(f).convert('RGBA').resize((256,256)).save('icon.ico')"
       - run: pyinstaller --onefile --windowed --name StrengthClipper75K --icon icon.ico --add-data "icon.ico;." StrengthClipper75K.pyw
       - uses: actions/upload-artifact@v4
         with:
