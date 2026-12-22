@@ -1,0 +1,17 @@
+name: Build StrengthClipper75K
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name StrengthClipper75K --icon icon.ico --add-data "icon.ico;." StrengthClipper75K.pyw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StrengthClipper75K
+          path: dist/StrengthClipper75K.exe
