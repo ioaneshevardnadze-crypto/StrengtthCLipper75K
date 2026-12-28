@@ -1,4 +1,4 @@
-name: Build StrengthClipper75k
+name: Build StrengthClipper75X
 on: [push, workflow_dispatch]
 
 jobs:
